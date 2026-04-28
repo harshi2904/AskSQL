@@ -1,0 +1,17 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: asksql-postgres
+    environment:
+      POSTGRES_DB: asksql
+      POSTGRES_USER: asksql_owner
+      POSTGRES_PASSWORD: asksql_owner_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./backend/seed.sql:/docker-entrypoint-initdb.d/01-seed.sql:ro
+      - ./infra/create-readonly-user.sql:/docker-entrypoint-initdb.d/02-readonly.sql:ro
+
+volumes:
+  postgres_data:
